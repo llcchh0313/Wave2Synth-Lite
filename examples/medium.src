@@ -1,0 +1,14 @@
+// Tests an alternative pitch notation, millisecond units, and nested blocks.
+patch "Bright" {
+    preview_duration = 1250ms;
+    envelope AMP {
+        release = 400ms;
+        attack = 100ms;
+    }
+    oscillator A {
+        level = 0.65;
+        source = "assets/A3_sine.wav";
+        start = 250ms;
+        pitch = 220Hz;
+    }
+}

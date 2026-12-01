@@ -1,0 +1,7 @@
+patch "BadUnit" {
+    oscillator A {
+        source = "assets/A3_sine.wav";
+        pitch = A3;
+    }
+    envelope AMP { attack = 200Hz; }
+}

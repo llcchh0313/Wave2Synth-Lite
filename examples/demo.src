@@ -1,0 +1,13 @@
+patch "Demo" {
+    oscillator A {
+        source = "assets/A3_sine.wav";
+        pitch = A3;
+        start = 0.50s;
+        level = 0.80;
+    }
+    envelope AMP {
+        attack = 0.10s;
+        release = 0.40s;
+    }
+    preview_duration = 1.00s;
+}

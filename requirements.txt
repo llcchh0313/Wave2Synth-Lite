@@ -1,0 +1,2 @@
+# Core SynthIR compiler uses only Python 3.10+ standard library.
+# Audio backend dependencies will be added by the audio team later.
