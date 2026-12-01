@@ -1,0 +1,1 @@
+"""SynthIR compiler front-end."""

@@ -1,0 +1,7 @@
+patch "BadLevel" {
+    oscillator A {
+        source = "assets/A3_sine.wav";
+        pitch = A3;
+        level = 1.5;
+    }
+}

@@ -1,0 +1,6 @@
+patch "BadFile" {
+    oscillator A {
+        source = "assets/not_here.wav";
+        pitch = A3;
+    }
+}

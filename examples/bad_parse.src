@@ -1,0 +1,6 @@
+patch "Bad" {
+    oscillator A {
+        source = "assets/A3_sine.wav";
+        pitch = A3
+    }
+}
