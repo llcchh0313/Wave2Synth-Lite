@@ -2,7 +2,7 @@
 
 **EC3204 · Compiler Project (Fall 2026)**
 
-Wave2Synth Lite is a small domain-specific language (DSL) compiler for controlling an audio-based wavetable synthesizer. A user describes a patch in **SynthIR**; the compiler converts it into a validated, normalized **JSON intermediate representation (IR)**. The separate audio backend reads that IR, extracts one cycle from a source WAV, creates a wavetable, and renders a playable preview.
+Wave2Synth Lite is a small domain-specific language (DSL) compiler for controlling an audio-based wavetable synthesizer. A user describes a patch in **SynthIR**; the compiler converts it into a validated, normalized **JSON intermediate representation (IR)**. The audio backend uses that IR and the referenced source WAV to extract one cycle, build a wavetable, and render a playable preview. You can run both stages with a single `main.py` command or inspect compiler phases separately.
 
 ```text
 SynthIR (.src)
@@ -23,7 +23,35 @@ source WAV ───────────────────────
 
 A virtual environment is **optional**. On Windows, use `py` instead of `python` if that is your working Python launcher.
 
-## 1. Compile SynthIR
+## Quick start: compile and render with one command
+
+Run these commands at the project root. `main.py` first validates and compiles the `.src` source, saves the JSON IR, and then invokes the existing audio backend to render WAV files.
+
+**Windows PowerShell:**
+
+```powershell
+py main.py examples/demo.src
+Invoke-Item .\output\Demo_preview.wav
+```
+
+**Git Bash / Linux / macOS:**
+
+```bash
+python main.py examples/demo.src
+```
+
+The first command produces:
+
+```text
+output/
+  demo.ir.json
+  Demo_wavetable.wav
+  Demo_preview.wav
+```
+
+You can select a different generated-output folder with `--output-dir DIR`. A valid source WAV must already exist at the path specified by `source` in the `.src` file. **Audio-to-SynthIR (`WAV -> .src`) automatic analysis is not implemented.**
+
+## 1. Compile SynthIR (phase-by-phase demo)
 
 The professor-facing interface is `./run.sh --phase lex|parse|sema|ir SOURCE_FILE`.
 
@@ -47,9 +75,11 @@ py main.py --phase ir examples/demo.src
 
 Each phase runs all prerequisites: `parse` runs the lexer first; `sema` also parses and validates the WAV reference; `ir` produces **JSON only on stdout**. Diagnostic messages go to stderr. Compiler exit codes are `0` (success), `2` (invalid input), and `1` (unexpected internal error). Error format: `FILE:LINE:COLUMN: error[CODE]: MESSAGE`.
 
-## 2. Render WAV audio
+## 2. Alternative: compile and render in separate commands
 
-**Windows PowerShell** — compile the demo and render it using the *tracked* audio CLI (`audio/__main__.py`):
+The separate commands below are still supported. They are useful when you want to inspect or reuse the JSON IR or demonstrate the boundary between the compiler and audio backend.
+
+**Windows PowerShell** — compile the demo and render it using the audio CLI (`audio/__main__.py`):
 
 ```powershell
 New-Item -ItemType Directory -Force output | Out-Null
@@ -127,7 +157,7 @@ audio/            WAV reader, cycle resampler, synthesizer and audio CLI
 docs/             Error codes, audio API, IR contract, AI use disclosure
 examples/         Valid and invalid SynthIR samples
 tests/            Frontend, audio, and phase-matrix tests
-main.py           Compiler phase CLI
+main.py           Compiler phase CLI and one-command audio rendering entry point
 run.sh            Professor-facing shell entry point
 requirements.txt  Standard-library-only environment note
 .gitignore        Excludes bytecode, local environments and generated output
