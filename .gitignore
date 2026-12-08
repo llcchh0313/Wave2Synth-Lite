@@ -1,7 +1,13 @@
+# Bytecode caches created by Python (regenerated automatically)
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Local environments and editor-specific settings
 .venv/
 .env
-output/
 .vscode/
 .DS_Store
+
+# Generated files (not project source)
+output/
+demo_ir.json

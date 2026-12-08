@@ -1,2 +1,3 @@
-# Core SynthIR compiler uses only Python 3.10+ standard library.
-# Audio backend dependencies will be added by the audio team later.
+# Python 3.10+ is required.
+# Both the SynthIR compiler and audio renderer use only the Python standard library.
+# No third-party packages need to be installed.
