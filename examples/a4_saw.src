@@ -1,0 +1,13 @@
+patch "A4_Saw" {
+    oscillator A {
+        source = "assets/A4_saw.wav";
+        pitch = A4;
+        start = 0.50s;
+        level = 0.80;
+    }
+    envelope AMP {
+        attack = 0.01s;
+        release = 0.20s;
+    }
+    preview_duration = 1.00s;
+}
